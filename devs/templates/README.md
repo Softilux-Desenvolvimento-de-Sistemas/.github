@@ -5,6 +5,7 @@ Modelos prontos para copiar. Cada um traz o template e as notas de uso.
 | Página | O que é | Onde vive |
 |---|---|---|
 | [Monorepo](monorepo/) | A raiz do monorepo, em arquivos prontos | Raiz do repositório |
+| [README](readme/) | O README padrão e o gerador do banner | `README.md` e `.github/assets/banner.png` de cada repo |
 | [Pull request](pull-request-template.md) | Template de PR | `.github/pull_request_template.md` de cada repo |
 | [Retrospectiva](retro-template.md) | Roteiro da retro | Documento da sprint |
 | [ADR](adr-template.md) | Registro de decisão de arquitetura | `docs/adr/` do repo, ou do app |

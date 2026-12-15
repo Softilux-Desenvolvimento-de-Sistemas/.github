@@ -10,7 +10,7 @@ Quando isso não acontece, o README está incompleto — não o dev.
 
 | Arquivo | Para quê |
 |---|---|
-| `README.md` | O que é, como rodar, como testar, como deployar |
+| `README.md` | Banner, o que é e como começar ([modelo](../templates/readme/)) |
 | `AGENTS.md` + `CLAUDE.md` | [Contexto de agente](../engineering/agent-context.md). O `CLAUDE.md` é uma linha: `@AGENTS.md` |
 | `package.json` | Privado, com `packageManager` e `engines` fixos |
 | `pnpm-workspace.yaml` | Os workspaces e o catálogo (monorepo) |
@@ -52,31 +52,10 @@ Num monorepo são dois: o da raiz é o **mapa**, o de cada app é o **setup dele
 
 ### Raiz
 
-````markdown
-# <produto>
-
-<uma frase do que é>
-
-| Pacote | Nome no workspace | O que é |
-| --- | --- | --- |
-| `apps/api` | `@org/api` | <stack, porta> |
-| `apps/web` | `@org/web` | <stack, porta> |
-
-## Requisitos
-Node <versão> (`.nvmrc`) · pnpm <versão> (`packageManager`) · Docker
-
-## Setup
-```bash
-pnpm install
-cp apps/<app>/.env.example apps/<app>/.env
-docker compose up -d
-pnpm --filter=./apps/<app> run db:migrate
-pnpm dev
-```
-
-## Deploy
-<como sobe, quem pode subir, como reverter>
-````
+O modelo, igual em todos os repositórios, está em [Templates → README](../templates/readme/):
+o **banner** do produto, uma **descrição rasa** e o **"Começando"**, do `git clone` até o
+projeto rodando. A tabela da estrutura entra só em monorepo; o resto (arquitetura, operação,
+histórico) vai para o `AGENTS.md` ou para `docs/` e o README linka.
 
 `pnpm install`, não `pnpm ci` — que não existe. Em CI o `--frozen-lockfile` já é o padrão quando `CI=true`, então não se escreve à mão na máquina de dev.
 

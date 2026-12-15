@@ -1,0 +1,10 @@
+[
+  { "out": "ilux-desk", "title": "Ilux Desk", "tagline": "Suporte, implantação e EAD", "logo": "logos/desk.png", "colors": ["#f5821f", "#e0301e"] },
+  { "out": "ilux-pws", "title": "Ilux PWS", "tagline": "Portal de chamados e ordens de serviço", "logo": "logos/pws.png", "colors": ["#3a9ee0", "#1e3a7a"] },
+  { "out": "ilux-app", "title": "Ilux App", "tagline": "App de campo dos técnicos", "logo": "logos/app.png", "colors": ["#40b0ee", "#2160a0"] },
+  { "out": "app_ilux", "title": "App ILUX", "tagline": "App de campo dos técnicos · versão 1.2", "logo": "logos/app.png", "colors": ["#40b0ee", "#2160a0"] },
+  { "out": "api-aktion", "title": "API Aktion Paz", "tagline": "API do portal da Aktion Paz", "logo": "logos/softilux.png", "colors": ["#ff5a4e", "#1b6fb5"] },
+  { "out": "edge", "title": "Edge", "tagline": "Borda HTTPS da VM de aplicações", "logo": "logos/softilux.png", "colors": ["#ff5a4e", "#1b6fb5"] },
+  { "out": "ops", "title": "Ops", "tagline": "Deploy das aplicações na VM de produção", "logo": "logos/softilux.png", "colors": ["#ff5a4e", "#1b6fb5"] },
+  { "out": "challenges", "title": "Desafios técnicos", "tagline": "Processo seletivo de devs", "logo": "logos/softilux.png", "colors": ["#ff5a4e", "#1b6fb5"] }
+]
