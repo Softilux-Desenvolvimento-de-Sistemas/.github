@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Outfit; font-weight: 300; src: url(node_modules/@fontsource/outfit/files/outfit-latin-300-normal.woff2); }
+  @font-face { font-family: Outfit; font-weight: 400; src: url(node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2); }
+  @font-face { font-family: Outfit; font-weight: 500; src: url(node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2); }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 320px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #0a0f1a;
+    font-family: Outfit, sans-serif;
+    color: #f4f6fa;
+    --c1: #ff5a4e; --c2: #1b6fb5;
+  }
+  /* brilho no canto direito, nas cores do produto */
+  .glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(360px 300px at 1100px 160px, color-mix(in srgb, var(--c1) 34%, transparent), transparent 70%),
+      radial-gradient(520px 380px at 1260px 300px, color-mix(in srgb, var(--c2) 30%, transparent), transparent 70%);
+  }
+  /* o fio horizontal do banner da org */
+  .line {
+    position: absolute; top: 160px; left: 0; width: 1010px; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--c1) 55%, transparent) 55%, transparent 100%);
+  }
+  .text { position: absolute; left: 96px; top: 0; height: 320px; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { font-size: 15px; font-weight: 400; letter-spacing: .32em; color: #8a94a6; text-transform: uppercase; margin-bottom: 14px; }
+  h1 { font-size: 68px; font-weight: 500; letter-spacing: -.01em; line-height: 1; background: #0a0f1a; padding-right: 24px; }
+  p { font-size: 23px; font-weight: 300; color: #aeb7c6; margin-top: 18px; }
+  .logo { position: absolute; right: 120px; top: 50%; transform: translateY(-50%); display: block; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="line"></div>
+  <div class="text">
+    <div class="eyebrow">Softilux</div>
+    <h1 id="title"></h1>
+    <p id="tagline"></p>
+  </div>
+  <canvas class="logo" id="logo"></canvas>
+<script>
+  // Recorta a logo (opcional) e tira as bordas transparentes, para todas ficarem do mesmo tamanho.
+  window.render = async ({ title, tagline, logo, crop, colors, logoHeight = 150 }) => {
+    document.getElementById('title').textContent = title;
+    document.getElementById('tagline').textContent = tagline;
+    document.body.style.setProperty('--c1', colors[0]);
+    document.body.style.setProperty('--c2', colors[1]);
+    const img = new Image();
+    img.src = logo;
+    await img.decode();
+    const [sx, sy, sw, sh] = crop ?? [0, 0, img.naturalWidth, img.naturalHeight];
+    const src = document.createElement('canvas');
+    src.width = sw; src.height = sh;
+    const sctx = src.getContext('2d');
+    sctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+    const { data } = sctx.getImageData(0, 0, sw, sh);
+    let x0 = sw, y0 = sh, x1 = 0, y1 = 0;
+    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+      if (data[(y * sw + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, scale = logoHeight / h, dpr = 2;
+    const out = document.getElementById('logo');
+    out.width = Math.round(w * scale * dpr); out.height = Math.round(logoHeight * dpr);
+    out.style.width = `${w * scale}px`; out.style.height = `${logoHeight}px`;
+    const ctx = out.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(src, x0, y0, w, h, 0, 0, out.width, out.height);
+    await document.fonts.ready;
+  };
+</script>
+</body>
+</html>

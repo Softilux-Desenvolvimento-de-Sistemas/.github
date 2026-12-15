@@ -1,0 +1,15 @@
+{
+  "name": "readme-banner",
+  "private": true,
+  "type": "module",
+  "description": "Gera os banners dos READMEs da organização",
+  "scripts": {
+    "render": "node render.mjs",
+    "optimize": "node optimize.mjs"
+  },
+  "dependencies": {
+    "@fontsource/outfit": "^5.3.1",
+    "playwright-core": "1.49.1",
+    "sharp": "^0.34.5"
+  }
+}
